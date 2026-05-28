@@ -95,21 +95,30 @@ function saveToLocalStorage() {
 }
 
 // AI Chat Integration Engine
+const aiForm = document.getElementById("ai-form")
+const aiInput = document.getElementById("ai-input")
+const chatOutput = document.getElementById("chat-output")
+const aiSubmitBtn = document.getElementById("ai-submit-btn")
+
+const API_KEY = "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" 
+
 // Inside app.js - Updated Secure AI Chat Integration Engine
 
-// 1. Create a standalone function for processing the AI message
-async function processAIChat() {
+aiForm.addEventListener("submit", async function(event) {
+  event.preventDefault()
+  
   const userQuestion = aiInput.value.trim()
   if (!userQuestion) return
 
-  // Append user question cleanly
+  // 1. Append user question cleanly
   appendMessage(userQuestion, "user-message")
   aiInput.value = ""
   
-  // Setup loading indicator
+  // 2. Setup loading indicator
   const loadingId = appendMessage("Thinking... 🤔", "ai-message loading")
   aiSubmitBtn.disabled = true
 
+  // 3. System prompt with strict currency instructions
   const systemPrompt = `You are a warm, witty, and incredibly supportive personal finance peer and buddy based in Pakistan. You speak clearly and casually, like a helpful friend who happens to be great with money.
 
 ======================================================
@@ -139,10 +148,16 @@ ${JSON.stringify(transactions, null, 2)}
 - Leave big, clean blank lines (double line breaks) between your sections so it looks beautifully spaced, uncluttered, and super easy to read.`
 
   try {
+    // 4. CALL YOUR OWN SECURE BACKEND PROXY (No API keys exposed in the browser!)
     const response = await fetch("/api/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ systemPrompt, userQuestion })
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        systemPrompt: systemPrompt,
+        userQuestion: userQuestion
+      })
     })
 
     if (!response.ok) {
@@ -152,6 +167,7 @@ ${JSON.stringify(transactions, null, 2)}
 
     const data = await response.json()
     
+    // Safely remove loading message
     const targetLoadingPlaceholder = document.getElementById(loadingId)
     if (targetLoadingPlaceholder) targetLoadingPlaceholder.remove()
 
@@ -169,20 +185,6 @@ ${JSON.stringify(transactions, null, 2)}
     appendMessage(`Error: ${error.message}`, "ai-message error")
   } finally {
     aiSubmitBtn.disabled = false
-  }
-}
-
-// 2. Handle the standard form submit (clinking the arrow button) safely
-aiForm.addEventListener("submit", function(event) {
-  event.preventDefault() // Stops mobile from refreshing the page
-  processAIChat()
-})
-
-// 3. Catch the mobile keyboard "Enter / Go" key press explicitly
-aiInput.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    event.preventDefault() // Prevents default form submit refresh behavior
-    processAIChat()
   }
 })
 

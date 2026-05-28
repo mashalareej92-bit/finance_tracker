@@ -100,7 +100,7 @@
           <div id="chat-output" class="chat-output">
             <p class="ai-message">System initialized. I am reviewing your real-time ledger statement. Ask me any analytical query regarding your allocation or operational overspending.</p>
           </div>
-          <form id="ai-form" class="ai-input-wrapper">
+          <form id="ai-form" class="ai-input-wrapper" onsubmit="return false";>
             <input type="text" id="ai-input" placeholder="Query context (e.g., Analyze my overheads)..." required />
             <button type="submit" id="ai-submit-btn" class="btn-send">→</button>
           </form>

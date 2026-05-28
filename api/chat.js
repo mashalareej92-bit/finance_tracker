@@ -14,21 +14,22 @@ export default async function handler(req, res) {
     }
 
     // 3. Make the hidden request to OpenRouter using our secure server key
+    // api/chat.js - Streamlined & Defensively Cleaned Headers
     const openRouterResponse = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`, // Hidden environmental variable
-        "Content-Type": "application/json",
-        "HTTP-Referer": "http://localhost:3000", 
-        "X-Title": "AI Finance Tracker Secure"
-      },
-      body: JSON.stringify({
+    method: "POST",
+    headers: {
+        // .trim() strips out any accidental hidden spaces from your environment variables
+        "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY.trim()}`, 
+        "Content-Type": "application/json"
+        // Optional tracking headers removed to maximize firewall compatibility
+    },
+    body: JSON.stringify({
         model: "openrouter/auto:free",
         messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userQuestion }
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userQuestion }
         ]
-      })
+    })
     });
 
     if (!openRouterResponse.ok) {

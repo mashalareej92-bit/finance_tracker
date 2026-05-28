@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">💰</span>
+        <div>
+          <h1>FinanceTracker</h1>
+          <p class="subtitle">AI-Powered Wealth Engine</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <section class="left-panel">
+        <div class="glass-card balance-card">
+          <p class="card-label">Net Available Balance</p>
+          <h2 id="balance">PKR 0</h2>
+          <div class="summary-row">
+            <div class="stat-box income">
+              <span class="stat-icon">↑</span>
+              <div>
+                <p>Total Income</p>
+                <strong id="total-income">PKR 0</strong>
+              </div>
+            </div>
+            <div class="stat-box expense">
+              <span class="stat-icon">↓</span>
+              <div>
+                <p>Total Expenses</p>
+                <strong id="total-expenses">PKR 0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card form-card">
+          <h3>Add New Transaction</h3>
+          <form id="transaction-form">
+            <div class="input-group">
+              <input type="text" id="form-title" placeholder="Description (e.g., Grocery Shopping)" required />
+            </div>
+            <div class="input-row">
+              <div class="input-group">
+                <input type="number" id="form-amount" placeholder="Amount (PKR)" required />
+              </div>
+            </div>
+            <div class="input-row">
+              <div class="input-group">
+                <select id="form-type">
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <select id="form-category">
+                  <option value="work">Work / Salary</option>
+                  <option value="misc">Side Income / Misc</option>
+                  
+                  <option value="housing">Housing / Rent</option>
+                  <option value="utilities">Utilities (Bills)</option>
+                  <option value="food">Food & Groceries</option>
+                  <option value="transport">Transport / Fuel</option>
+                  <option value="shopping">Shopping & Clothes</option>
+                  <option value="medical">Medical & Healthcare</option>
+                  <option value="entertainment">Entertainment</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Secure Entry ✓</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="right-panel">
+        <div class="glass-card ledger-card">
+          <h3>Recent Statement Logs</h3>
+          <ul id="transaction-list"></ul>
+        </div>
+      </section>
+
+      <section class="bottom-panel">
+        <div class="glass-card ai-card">
+          <div class="ai-header">
+            <span class="ai-status-dot"></span>
+            <h3>AI Financial Co-Pilot</h3>
+          </div>
+          <div id="chat-output" class="chat-output">
+            <p class="ai-message">System initialized. I am reviewing your real-time ledger statement. Ask me any analytical query regarding your allocation or operational overspending.</p>
+          </div>
+          <form id="ai-form" class="ai-input-wrapper">
+            <input type="text" id="ai-input" placeholder="Query context (e.g., Analyze my overheads)..." required />
+            <button type="submit" id="ai-submit-btn" class="btn-send">→</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
